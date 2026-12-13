@@ -38,18 +38,21 @@ public class ShizukuShellManager {
     private Button mStatusButton;
     private boolean mLaunchAfterGrant = false;
 
-    private final Shizuku.OnBinderReceivedListener mBinderReceivedListener = () -> {
-        Logger.logDebug(LOG_TAG, "Shizuku binder received");
-        mActivity.runOnUiThread(this::updateButtonState);
-    };
+    private final Shizuku.OnBinderReceivedListener mBinderReceivedListener;
+    private final Shizuku.OnBinderDeadListener mBinderDeadListener;
+    private final Shizuku.OnRequestPermissionResultListener mPermissionResultListener;
 
-    private final Shizuku.OnBinderDeadListener mBinderDeadListener = () -> {
-        Logger.logDebug(LOG_TAG, "Shizuku binder dead");
-        mActivity.runOnUiThread(this::updateButtonState);
-    };
-
-    private final Shizuku.OnRequestPermissionResultListener mPermissionResultListener =
-        (requestCode, grantResult) -> {
+    public ShizukuShellManager(@NonNull TermuxActivity activity) {
+        this.mActivity = activity;
+        this.mBinderReceivedListener = () -> {
+            Logger.logDebug(LOG_TAG, "Shizuku binder received");
+            mActivity.runOnUiThread(this::updateButtonState);
+        };
+        this.mBinderDeadListener = () -> {
+            Logger.logDebug(LOG_TAG, "Shizuku binder dead");
+            mActivity.runOnUiThread(this::updateButtonState);
+        };
+        this.mPermissionResultListener = (requestCode, grantResult) -> {
             if (requestCode != SHIZUKU_PERMISSION_REQUEST_CODE) return;
             boolean granted = grantResult == PackageManager.PERMISSION_GRANTED;
             mActivity.runOnUiThread(() -> {
@@ -63,9 +66,6 @@ public class ShizukuShellManager {
                 }
             });
         };
-
-    public ShizukuShellManager(@NonNull TermuxActivity activity) {
-        this.mActivity = activity;
     }
 
     public void attach(@Nullable Button statusButton) {
