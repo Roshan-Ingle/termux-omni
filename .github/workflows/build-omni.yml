@@ -1,0 +1,61 @@
+name: Build Termux Omni APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-omni:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant Gradle Wrapper execute permission
+        run: chmod +x gradlew
+
+      - name: Build Termux Omni Debug APKs (apt-android-7)
+        env:
+          TERMUX_PACKAGE_VARIANT: apt-android-7
+          TERMUX_SPLIT_APKS_FOR_DEBUG_BUILDS: "1"
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: List built APKs
+        run: ls -lh app/build/outputs/apk/debug/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARM64_APK=$(ls app/build/outputs/apk/debug/*arm64-v8a.apk | head -n 1)
+          UNIV_APK=$(ls app/build/outputs/apk/debug/*universal.apk | head -n 1)
+          gh release delete v1.0.0 --yes --cleanup-tag || true
+          gh release create v1.0.0 "$ARM64_APK" "$UNIV_APK" \
+            --title "Termux Omni v1.0.0" \
+            --notes "Automated GitHub Actions build of Termux Omni (apt-android-7). Includes arm64-v8a and universal APKs."
+
+      - name: Upload arm64-v8a APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-omni-arm64-v8a
+          path: app/build/outputs/apk/debug/*arm64-v8a.apk
+          if-no-files-found: error
+
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-omni-universal
+          path: app/build/outputs/apk/debug/*universal.apk
+          if-no-files-found: error
