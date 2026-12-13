@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- TermuxApp Light DarkActionBar theme. -->
-    <style name="Theme.TermuxApp.Light.DarkActionBar" parent="Theme.Material3.Light.DarkActionBar"/>
+    <style name="Theme.TermuxApp.Light.DarkActionBar" parent="Theme.Material3.Light"/>
     <!-- TermuxApp Light NoActionBar theme. -->
     <style name="Theme.TermuxApp.Light.NoActionBar" parent="Theme.Material3.Light.NoActionBar"/>
 
     <!-- TermuxApp DayNight DarkActionBar theme. -->
-    <style name="Theme.TermuxApp.DayNight.DarkActionBar" parent="Theme.Material3.DayNight.DarkActionBar"/>
+    <style name="Theme.TermuxApp.DayNight.DarkActionBar" parent="Theme.Material3.DayNight"/>
     <!-- TermuxApp DayNight NoActionBar theme. -->
     <style name="Theme.TermuxApp.DayNight.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar"/>
 
