@@ -3,7 +3,9 @@ package com.termux.app.omni;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
+import com.termux.R;
 import android.os.Build;
 import android.widget.Button;
 
@@ -108,13 +110,22 @@ public class ShizukuShellManager {
         if (mStatusButton == null) return;
         if (hasShizukuPermission()) {
             mStatusButton.setText("Shizuku: Ready");
-            mStatusButton.setTextColor(Color.parseColor("#50FA7B"));
+            mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(mActivity, R.color.m3_ready_container)));
+            mStatusButton.setTextColor(
+                ContextCompat.getColor(mActivity, R.color.m3_ready_on_container));
         } else if (isShizukuRunning()) {
             mStatusButton.setText("Shizuku: Grant");
-            mStatusButton.setTextColor(Color.parseColor("#F1FA8C"));
+            mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(mActivity, R.color.m3_warn_container)));
+            mStatusButton.setTextColor(
+                ContextCompat.getColor(mActivity, R.color.m3_warn_on_container));
         } else {
             mStatusButton.setText("Shizuku: Off");
-            mStatusButton.setTextColor(Color.parseColor("#ABB2BF"));
+            mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(mActivity, R.color.m3_surface_container_high)));
+            mStatusButton.setTextColor(
+                ContextCompat.getColor(mActivity, R.color.m3_on_surface_variant));
         }
     }
 

@@ -1,10 +1,11 @@
 package com.termux.app.omni;
 
-import android.app.AlertDialog;
+import android.app.Activity;
 import android.content.res.AssetManager;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.termux.app.TermuxActivity;
 import com.termux.shared.logger.Logger;
 import com.termux.shared.termux.TermuxConstants;
@@ -52,7 +53,7 @@ public class OmniThemeManager {
         }
         labels.add("Reset to Default Colors");
 
-        new AlertDialog.Builder(activity)
+        new MaterialAlertDialogBuilder(activity)
             .setTitle("Termux Omni Themes")
             .setItems(labels.toArray(new String[0]), (dialog, which) -> {
                 if (which == assetFiles.size()) {

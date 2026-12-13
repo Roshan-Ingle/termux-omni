@@ -4,30 +4,34 @@
     android:id="@+id/activity_termux_root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/m3_surface"
     android:orientation="vertical"
     android:fitsSystemWindows="true">
 
-    <!-- Termux Omni Slim Top Control Bar -->
+    <!-- Material 3 Top App Bar -->
     <LinearLayout
         android:id="@+id/omni_top_bar"
         android:layout_width="match_parent"
-        android:layout_height="38dp"
-        android:background="#161B22"
+        android:layout_height="56dp"
+        android:background="@color/m3_surface_container_low"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="6dp">
+        android:paddingHorizontal="8dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/omni_drawer_button"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="36dp"
-            android:layout_height="34dp"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="☰"
-            android:textColor="#E6EDF3"
-            android:textSize="16sp" />
+            android:textColor="@color/m3_on_surface"
+            android:textSize="18sp"
+            app:cornerRadius="22dp" />
 
         <TextView
             android:layout_width="0dp"
@@ -35,216 +39,285 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
             android:text="Termux Omni"
-            android:textColor="#E6EDF3"
-            android:textSize="13sp"
+            android:textColor="@color/m3_on_surface"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/omni_shizuku_button"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="10dp"
             android:text="Shizuku: Off"
             android:textAllCaps="false"
-            android:textColor="#ABB2BF"
-            android:textSize="11sp" />
+            android:textColor="@color/m3_on_surface_variant"
+            android:textSize="11.5sp"
+            app:backgroundTint="@color/m3_surface_container_high"
+            app:cornerRadius="18dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/omni_canvas_button"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="10dp"
             android:text="Canvas"
             android:textAllCaps="false"
-            android:textColor="#8BE9FD"
-            android:textSize="11sp" />
+            android:textColor="@color/m3_on_secondary_container"
+            android:textSize="11.5sp"
+            app:backgroundTint="@color/m3_secondary_container"
+            app:cornerRadius="18dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/omni_theme_button"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="36dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="10dp"
             android:text="Theme"
             android:textAllCaps="false"
-            android:textColor="#BD93F9"
-            android:textSize="11sp" />
+            android:textColor="@color/m3_on_tertiary_container"
+            android:textSize="11.5sp"
+            app:backgroundTint="@color/m3_tertiary_container"
+            app:cornerRadius="18dp" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/m3_outline_variant" />
 
     <RelativeLayout
         android:id="@+id/activity_termux_root_relative_layout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginHorizontal="3dp"
-        android:layout_marginVertical="0dp"
         android:orientation="vertical">
 
         <androidx.drawerlayout.widget.DrawerLayout
             android:id="@+id/drawer_layout"
             android:layout_width="match_parent"
-            android:layout_alignParentTop="true"
+            android:layout_height="match_parent"
             android:layout_above="@+id/terminal_toolbar_view_pager"
-            android:layout_height="match_parent">
+            android:layout_alignParentTop="true">
 
-            <!-- Main Workspace: Split Terminal + Collapsible Visual WebView Canvas -->
+            <!-- Main Workspace: Split Terminal + Collapsible Material 3 Canvas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <!-- Collapsible Visual WebView Canvas Panel -->
+                <!-- Collapsible Material 3 Visual WebView Canvas Panel -->
                 <LinearLayout
                     android:id="@+id/omni_webview_panel"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:background="#0D1117"
+                    android:background="@color/m3_surface"
                     android:orientation="vertical"
                     android:visibility="gone">
 
+                    <!-- Non-clipping M3 URL & Action Bar -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="36dp"
-                        android:background="#21262D"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:background="@color/m3_surface_container"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="4dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="6dp">
 
                         <EditText
                             android:id="@+id/omni_webview_url_input"
                             android:layout_width="0dp"
-                            android:layout_height="30dp"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="8dp"
                             android:layout_weight="1"
-                            android:background="#0D1117"
+                            android:background="@drawable/bg_m3_url_pill"
                             android:hint="http://localhost:8080"
                             android:imeOptions="actionGo"
                             android:inputType="textUri"
-                            android:paddingHorizontal="8dp"
+                            android:paddingHorizontal="14dp"
                             android:singleLine="true"
-                            android:textColor="#E6EDF3"
-                            android:textColorHint="#8B949E"
-                            android:textSize="12sp" />
-
-                        <Button
-                            android:id="@+id/omni_webview_go_button"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text="Go"
-                            android:textAllCaps="false"
-                            android:textColor="#50FA7B"
-                            android:textSize="11sp" />
-
-                        <Button
-                            android:id="@+id/omni_webview_reload_button"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="6dp"
-                            android:text="↻"
-                            android:textColor="#E6EDF3"
+                            android:textColor="@color/m3_on_surface"
+                            android:textColorHint="@color/m3_on_surface_variant"
                             android:textSize="13sp" />
 
-                        <Button
-                            android:id="@+id/omni_webview_expand_button"
-                            style="?android:attr/borderlessButtonStyle"
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/omni_webview_go_button"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="30dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:minHeight="0dp"
-                            android:paddingHorizontal="6dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Go"
+                            android:textAllCaps="false"
+                            android:textColor="@color/m3_on_primary_container"
+                            android:textSize="12sp"
+                            app:backgroundTint="@color/m3_primary_container"
+                            app:cornerRadius="18dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/omni_webview_reload_button"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="↻"
+                            android:textColor="@color/m3_on_surface"
+                            android:textSize="15sp"
+                            app:backgroundTint="@color/m3_surface_container_high"
+                            app:cornerRadius="18dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/omni_webview_expand_button"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="10dp"
                             android:text="75%"
                             android:textAllCaps="false"
-                            android:textColor="#8BE9FD"
-                            android:textSize="11sp" />
+                            android:textColor="@color/m3_on_secondary_container"
+                            android:textSize="12sp"
+                            app:backgroundTint="@color/m3_secondary_container"
+                            app:cornerRadius="18dp" />
 
-                        <Button
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/omni_webview_close_button"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:minHeight="0dp"
-                            android:paddingHorizontal="6dp"
+                            android:padding="0dp"
                             android:text="✕"
-                            android:textColor="#FF5555"
-                            android:textSize="12sp" />
+                            android:textColor="@color/m3_on_error_container"
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/m3_error_container"
+                            app:cornerRadius="18dp" />
                     </LinearLayout>
 
-                    <!-- Quick Localhost Port Presets -->
-                    <LinearLayout
+                    <!-- M3 Quick Localhost Port Chips -->
+                    <HorizontalScrollView
                         android:layout_width="match_parent"
-                        android:layout_height="26dp"
-                        android:background="#161B22"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="6dp">
+                        android:layout_height="wrap_content"
+                        android:background="@color/m3_surface_container_low"
+                        android:scrollbars="none">
 
-                        <Button
-                            android:id="@+id/omni_port_3000"
-                            style="?android:attr/borderlessButtonStyle"
+                        <LinearLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="24dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text=":3000"
-                            android:textColor="#8B949E"
-                            android:textSize="10sp" />
+                            android:layout_height="44dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="10dp">
 
-                        <Button
-                            android:id="@+id/omni_port_5173"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="24dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text=":5173"
-                            android:textColor="#8B949E"
-                            android:textSize="10sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/omni_port_3000"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginEnd="6dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingHorizontal="12dp"
+                                android:text=":3000"
+                                android:textAllCaps="false"
+                                android:textColor="@color/m3_on_surface_variant"
+                                android:textSize="11.5sp"
+                                app:cornerRadius="15dp"
+                                app:strokeColor="@color/m3_outline_variant" />
 
-                        <Button
-                            android:id="@+id/omni_port_8000"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="24dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text=":8000"
-                            android:textColor="#8B949E"
-                            android:textSize="10sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/omni_port_5173"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginEnd="6dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingHorizontal="12dp"
+                                android:text=":5173"
+                                android:textAllCaps="false"
+                                android:textColor="@color/m3_on_surface_variant"
+                                android:textSize="11.5sp"
+                                app:cornerRadius="15dp"
+                                app:strokeColor="@color/m3_outline_variant" />
 
-                        <Button
-                            android:id="@+id/omni_port_8080"
-                            style="?android:attr/borderlessButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="24dp"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text=":8080"
-                            android:textColor="#8B949E"
-                            android:textSize="10sp" />
-                    </LinearLayout>
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/omni_port_8000"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginEnd="6dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingHorizontal="12dp"
+                                android:text=":8000"
+                                android:textAllCaps="false"
+                                android:textColor="@color/m3_on_surface_variant"
+                                android:textSize="11.5sp"
+                                app:cornerRadius="15dp"
+                                app:strokeColor="@color/m3_outline_variant" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/omni_port_8080"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingHorizontal="12dp"
+                                android:text=":8080"
+                                android:textAllCaps="false"
+                                android:textColor="@color/m3_on_surface_variant"
+                                android:textSize="11.5sp"
+                                app:cornerRadius="15dp"
+                                app:strokeColor="@color/m3_outline_variant" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
 
                     <WebView
                         android:id="@+id/omni_webview"
@@ -255,7 +328,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="2dp"
-                        android:background="#30363D" />
+                        android:background="@color/m3_outline_variant" />
                 </LinearLayout>
 
                 <com.termux.view.TerminalView
@@ -263,6 +336,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
+                    android:paddingHorizontal="4dp"
                     android:defaultFocusHighlightEnabled="false"
                     android:focusableInTouchMode="true"
                     android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
@@ -271,55 +345,108 @@
 
             </LinearLayout>
 
+            <!-- Material 3 Navigation Drawer Sheet -->
             <LinearLayout
                 android:id="@+id/left_drawer"
-                android:layout_width="250dp"
+                android:layout_width="280dp"
                 android:layout_height="match_parent"
                 android:layout_gravity="start"
+                android:background="@drawable/bg_m3_drawer_sheet"
                 android:choiceMode="singleChoice"
+                android:descendantFocusability="blocksDescendants"
                 android:divider="@android:color/transparent"
                 android:dividerHeight="0dp"
-                android:descendantFocusability="blocksDescendants"
-                android:orientation="vertical"
-                android:background="?attr/termuxActivityDrawerBackground">
+                android:orientation="vertical">
 
+                <!-- M3 Drawer Header -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="4dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Termux Omni"
+                            android:textColor="@color/m3_on_surface"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Material 3 • Shizuku • Canvas"
+                            android:textColor="@color/m3_on_surface_variant"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
                     <ImageButton
                         android:id="@+id/settings_button"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/ic_settings"
-                        android:background="@null"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/action_open_settings"
-                        app:tint="?attr/termuxActivityDrawerImageTint" />
+                        android:src="@drawable/ic_settings"
+                        app:tint="@color/m3_on_surface" />
+                </LinearLayout>
 
-                    <Button
+                <!-- Quick M3 Tonal Actions in Drawer -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="12dp">
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/drawer_theme_button"
-                        style="?android:attr/borderlessButtonStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="8dp"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="0dp"
                         android:text="Themes"
                         android:textAllCaps="false"
-                        android:textSize="12sp" />
+                        android:textColor="@color/m3_on_tertiary_container"
+                        android:textSize="12.5sp"
+                        app:backgroundTint="@color/m3_tertiary_container"
+                        app:cornerRadius="19dp" />
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/drawer_canvas_button"
-                        style="?android:attr/borderlessButtonStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="8dp"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="0dp"
                         android:text="Canvas"
                         android:textAllCaps="false"
-                        android:textSize="12sp" />
+                        android:textColor="@color/m3_on_secondary_container"
+                        android:textSize="12.5sp"
+                        app:backgroundTint="@color/m3_secondary_container"
+                        app:cornerRadius="19dp" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:background="@color/m3_outline_variant" />
 
                 <ListView
                     android:id="@+id/terminal_sessions_list"
@@ -328,29 +455,48 @@
                     android:layout_gravity="top"
                     android:layout_weight="1"
                     android:choiceMode="singleChoice"
-                    android:longClickable="true" />
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="4dp"
+                    android:longClickable="true"
+                    android:paddingVertical="8dp" />
 
+                <!-- Bottom M3 Action Bar -->
                 <LinearLayout
-                    style="?android:attr/buttonBarStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/toggle_keyboard_button"
-                        style="?android:attr/buttonBarButtonStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
                         android:layout_weight="1"
-                        android:text="@string/action_toggle_soft_keyboard" />
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_toggle_soft_keyboard"
+                        android:textAllCaps="false"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="12.5sp"
+                        app:cornerRadius="22dp"
+                        app:strokeColor="@color/m3_outline" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/new_session_button"
-                        style="?android:attr/buttonBarButtonStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:text="@string/action_new_session" />
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_new_session"
+                        android:textAllCaps="false"
+                        android:textColor="@color/m3_on_primary_container"
+                        android:textSize="12.5sp"
+                        app:backgroundTint="@color/m3_primary_container"
+                        app:cornerRadius="22dp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -358,11 +504,11 @@
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/terminal_toolbar_view_pager"
-            android:visibility="gone"
             android:layout_width="match_parent"
-            android:layout_height="37.5dp"
-            android:background="@color/black"
-            android:layout_alignParentBottom="true" />
+            android:layout_height="40dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/m3_surface_container_low"
+            android:visibility="gone" />
 
     </RelativeLayout>
 
