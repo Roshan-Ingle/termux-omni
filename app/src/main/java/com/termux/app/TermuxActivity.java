@@ -35,7 +35,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.termux.app.omni.OmniApiServer;
 import com.termux.app.omni.OmniPrefs;
 import com.termux.app.omni.OmniThemeManager;
-import com.termux.app.omni.OmniWebViewController;
+import com.termux.app.omni.OmniCanvasActivity;
+import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
+import android.widget.TextView;
 import com.termux.app.omni.ShizukuShellManager;
 import com.termux.app.terminal.TermuxActivityRootView;
 import com.termux.app.terminal.TermuxTerminalSessionActivityClient;
@@ -148,7 +151,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     TermuxSessionsListViewController mTermuxSessionListViewController;
 
     private ShizukuShellManager mShizukuShellManager;
-    private OmniWebViewController mOmniWebViewController;
 
     /**
      * The {@link TermuxActivity} broadcast receiver for various things like terminal style configuration changes.
@@ -330,9 +332,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             mTermuxTerminalViewClient.onResume();
 
         applyTopBarVisibility();
-        if (mOmniWebViewController != null) {
-            mOmniWebViewController.syncDefaultUrlIfUnloaded();
-        }
+        applyComposerVisibility();
+        updateSessionPillText();
         if (mTerminalView != null && mPreferences != null) {
             mTerminalView.setKeepScreenOn(mPreferences.shouldKeepScreenOn());
         }
@@ -377,10 +378,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (mShizukuShellManager != null) {
             mShizukuShellManager.detach();
             mShizukuShellManager = null;
-        }
-        if (mOmniWebViewController != null) {
-            mOmniWebViewController.destroy();
-            mOmniWebViewController = null;
         }
 
         if (mTermuxService != null) {
@@ -631,17 +628,19 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         Button shizukuBtn = findViewById(R.id.omni_shizuku_button);
         mShizukuShellManager.attach(shizukuBtn);
 
-        mOmniWebViewController = new OmniWebViewController(this);
-        mOmniWebViewController.attach();
-
         View drawerBtn = findViewById(R.id.omni_drawer_button);
         if (drawerBtn != null) {
             drawerBtn.setOnClickListener(v -> getDrawer().openDrawer(Gravity.LEFT));
         }
 
+        View sessionPill = findViewById(R.id.omni_session_pill);
+        if (sessionPill != null) {
+            sessionPill.setOnClickListener(v -> showSessionSwitcherDialog());
+        }
+
         View canvasBtn = findViewById(R.id.omni_canvas_button);
         if (canvasBtn != null) {
-            canvasBtn.setOnClickListener(v -> mOmniWebViewController.toggle());
+            canvasBtn.setOnClickListener(v -> OmniCanvasActivity.launchNewTab(this, null));
         }
 
         View moreBtn = findViewById(R.id.omni_more_button);
@@ -649,7 +648,41 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             moreBtn.setOnClickListener(v -> showQuickControlsSheet());
         }
 
+        setupCommandComposer();
         applyTopBarVisibility();
+        applyComposerVisibility();
+        updateSessionPillText();
+    }
+
+    private void setupCommandComposer() {
+        EditText composerInput = findViewById(R.id.omni_composer_input);
+        View composerSend = findViewById(R.id.omni_composer_send);
+        if (composerInput == null || composerSend == null) return;
+
+        Runnable sendAction = () -> {
+            TerminalSession session = getCurrentSession();
+            if (session != null && session.isRunning()) {
+                String text = composerInput.getText().toString();
+                if (text.isEmpty()) {
+                    session.write("\r");
+                } else {
+                    session.write(text + "\r");
+                    composerInput.setText("");
+                }
+            } else {
+                showToast("No active terminal session", false);
+            }
+        };
+
+        composerSend.setOnClickListener(v -> sendAction.run());
+        composerInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEND
+                || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN && !event.isShiftPressed())) {
+                sendAction.run();
+                return true;
+            }
+            return false;
+        });
     }
 
     private void applyTopBarVisibility() {
@@ -659,6 +692,67 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         int vis = show ? View.VISIBLE : View.GONE;
         if (topBar != null) topBar.setVisibility(vis);
         if (divider != null) divider.setVisibility(vis);
+    }
+
+    private void applyComposerVisibility() {
+        View bar = findViewById(R.id.omni_composer_bar);
+        if (bar != null) {
+            bar.setVisibility(OmniPrefs.isShowComposer(this) ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void updateSessionPillText() {
+        Button pill = findViewById(R.id.omni_session_pill);
+        if (pill == null) return;
+        TerminalSession current = getCurrentSession();
+        String title = "Session 1";
+        if (mTermuxService != null && current != null) {
+            java.util.List<com.termux.shared.shell.command.runner.terminal.TermuxSession> sessions = mTermuxService.getTermuxSessions();
+            int idx = -1;
+            for (int i = 0; i < sessions.size(); i++) {
+                if (sessions.get(i).getTerminalSession() == current) {
+                    idx = i;
+                    break;
+                }
+            }
+            String name = current.getTitle();
+            if (name != null && !name.trim().isEmpty()) {
+                title = (idx >= 0 ? (idx + 1) + " · " : "") + name.trim();
+            } else {
+                title = "Session " + (idx >= 0 ? (idx + 1) : 1);
+            }
+        }
+        pill.setText(title + "  ▾");
+    }
+
+    private void showSessionSwitcherDialog() {
+        if (mTermuxService == null) {
+            getDrawer().openDrawer(Gravity.LEFT);
+            return;
+        }
+        java.util.List<com.termux.shared.shell.command.runner.terminal.TermuxSession> termuxSessions = mTermuxService.getTermuxSessions();
+        String[] labels = new String[termuxSessions.size() + 1];
+        for (int i = 0; i < termuxSessions.size(); i++) {
+            TerminalSession s = termuxSessions.get(i).getTerminalSession();
+            String t = s.getTitle();
+            labels[i] = (i + 1) + " · " + (t != null && !t.trim().isEmpty() ? t.trim() : "bash")
+                + (s == getCurrentSession() ? "   (active)" : "");
+        }
+        labels[termuxSessions.size()] = "+ New Session";
+
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle("Switch Session")
+            .setItems(labels, (dialog, which) -> {
+                if (which == termuxSessions.size()) {
+                    mTermuxTerminalSessionActivityClient.addNewSession(false, null);
+                } else {
+                    TerminalSession target = termuxSessions.get(which).getTerminalSession();
+                    mTermuxTerminalSessionActivityClient.setCurrentSession(target);
+                }
+                updateSessionPillText();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     private void showQuickControlsSheet() {
@@ -674,17 +768,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             });
         }
 
-        Button canvasBtn = view.findViewById(R.id.sheet_canvas_button);
+        View canvasBtn = view.findViewById(R.id.sheet_canvas_button);
         if (canvasBtn != null) {
-            boolean canvasOpen = mOmniWebViewController != null && mOmniWebViewController.isVisible();
-            canvasBtn.setText(canvasOpen ? "Canvas · On" : "Canvas");
-            if (canvasOpen) {
-                canvasBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
-                canvasBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
-            }
             canvasBtn.setOnClickListener(v -> {
                 sheet.dismiss();
-                if (mOmniWebViewController != null) mOmniWebViewController.toggle();
+                OmniCanvasActivity.launchNewTab(this, null);
             });
         }
 
@@ -693,6 +781,17 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             themeBtn.setOnClickListener(v -> {
                 sheet.dismiss();
                 OmniThemeManager.showThemePickerDialog(this);
+            });
+        }
+
+        Button composerBtn = view.findViewById(R.id.sheet_composer_button);
+        if (composerBtn != null) {
+            boolean enabled = OmniPrefs.isShowComposer(this);
+            composerBtn.setText(enabled ? "Composer · On" : "Composer · Off");
+            composerBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                OmniPrefs.setShowComposer(this, !enabled);
+                applyComposerVisibility();
             });
         }
 
@@ -708,10 +807,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (extraKeysBtn != null) {
             boolean showing = mPreferences != null && mPreferences.shouldShowTerminalToolbar();
             extraKeysBtn.setText(showing ? "Extra Keys · On" : "Extra Keys");
-            if (showing) {
-                extraKeysBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
-                extraKeysBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
-            }
             extraKeysBtn.setOnClickListener(v -> {
                 sheet.dismiss();
                 toggleTerminalToolbar();
@@ -722,11 +817,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (shizukuBtn != null) {
             if (ShizukuShellManager.hasShizukuPermissionStatic()) {
                 shizukuBtn.setText("Shizuku · Ready");
-                shizukuBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_ready_container)));
                 shizukuBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_ready_on_container));
             } else if (ShizukuShellManager.isShizukuRunningStatic()) {
                 shizukuBtn.setText("Shizuku · Grant");
-                shizukuBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_warn_container)));
                 shizukuBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_warn_on_container));
             } else {
                 shizukuBtn.setText("Shizuku · Off");
@@ -741,10 +834,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (keepAwakeBtn != null) {
             boolean keepOn = mTerminalView != null && mTerminalView.getKeepScreenOn();
             keepAwakeBtn.setText(keepOn ? "Keep Awake · On" : "Keep Awake");
-            if (keepOn) {
-                keepAwakeBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
-                keepAwakeBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
-            }
             keepAwakeBtn.setOnClickListener(v -> {
                 sheet.dismiss();
                 toggleKeepScreenOn();
@@ -756,6 +845,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             newSessionBtn.setOnClickListener(v -> {
                 sheet.dismiss();
                 mTermuxTerminalSessionActivityClient.addNewSession(false, null);
+                updateSessionPillText();
             });
         }
 
@@ -1122,9 +1212,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                         requestStoragePermission(false);
                         return;
                     case OmniApiServer.ACTION_OPEN_CANVAS:
-                        if (mOmniWebViewController != null) {
-                            mOmniWebViewController.openUrl(intent.getStringExtra(OmniApiServer.EXTRA_CANVAS_URL));
-                        }
+                        OmniCanvasActivity.launchNewTab(TermuxActivity.this, intent.getStringExtra(OmniApiServer.EXTRA_CANVAS_URL));
                         return;
                     default:
                 }

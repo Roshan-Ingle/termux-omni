@@ -6,12 +6,13 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 
 /**
- * Lightweight SharedPreferences store for Termux Omni UI and workflow settings.
+ * Lightweight SharedPreferences store for Termux Premium UI and workflow settings.
  */
 public final class OmniPrefs {
 
     private static final String PREFS_NAME = "termux_omni_prefs";
     public static final String KEY_SHOW_TOP_BAR = "omni_show_top_bar";
+    public static final String KEY_SHOW_COMPOSER = "omni_show_composer";
     public static final String KEY_DEFAULT_CANVAS_URL = "omni_canvas_default_url";
     public static final String DEFAULT_CANVAS_URL = "http://localhost:8080";
 
@@ -27,6 +28,14 @@ public final class OmniPrefs {
 
     public static void setShowTopBar(@NonNull Context context, boolean show) {
         getPrefs(context).edit().putBoolean(KEY_SHOW_TOP_BAR, show).apply();
+    }
+
+    public static boolean isShowComposer(@NonNull Context context) {
+        return getPrefs(context).getBoolean(KEY_SHOW_COMPOSER, true);
+    }
+
+    public static void setShowComposer(@NonNull Context context, boolean show) {
+        getPrefs(context).edit().putBoolean(KEY_SHOW_COMPOSER, show).apply();
     }
 
     @NonNull

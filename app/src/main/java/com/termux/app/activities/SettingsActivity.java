@@ -140,7 +140,7 @@ public class SettingsActivity extends AppCompatActivity {
                         try {
                             rikka.shizuku.Shizuku.requestPermission(20001);
                         } catch (Throwable t) {
-                            Toast.makeText(context, "Open the Shizuku app to grant permission to Termux Omni", Toast.LENGTH_LONG).show();
+                            Toast.makeText(context, "Open the Shizuku app to grant permission to Termux Premium", Toast.LENGTH_LONG).show();
                         }
                     }
                     refreshShizukuSummary();
@@ -328,6 +328,9 @@ public class SettingsActivity extends AppCompatActivity {
                 case OmniPrefs.KEY_SHOW_TOP_BAR:
                     OmniPrefs.setShowTopBar(mContext, value);
                     break;
+                case OmniPrefs.KEY_SHOW_COMPOSER:
+                    OmniPrefs.setShowComposer(mContext, value);
+                    break;
                 case "show_terminal_toolbar":
                     if (mPreferences != null) mPreferences.setShowTerminalToolbar(value);
                     break;
@@ -354,6 +357,8 @@ public class SettingsActivity extends AppCompatActivity {
             switch (key) {
                 case OmniPrefs.KEY_SHOW_TOP_BAR:
                     return OmniPrefs.isShowTopBar(mContext);
+                case OmniPrefs.KEY_SHOW_COMPOSER:
+                    return OmniPrefs.isShowComposer(mContext);
                 case "show_terminal_toolbar":
                     return mPreferences != null ? mPreferences.shouldShowTerminalToolbar() : defValue;
                 case "soft_keyboard_enabled":

@@ -244,7 +244,7 @@ public class OmniApiServer {
         mMainHandler.post(() -> {
             ClipboardManager cm = (ClipboardManager) mContext.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("Termux Omni", value));
+                cm.setPrimaryClip(ClipData.newPlainText("Termux Premium", value));
             }
         });
         return "{\"ok\":true}";
@@ -272,14 +272,14 @@ public class OmniApiServer {
         if (nm != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel ch = new NotificationChannel(
-                    OMNI_NOTIFY_CHANNEL, "Termux Omni API", NotificationManager.IMPORTANCE_DEFAULT);
+                    OMNI_NOTIFY_CHANNEL, "Termux Premium API", NotificationManager.IMPORTANCE_DEFAULT);
                 nm.createNotificationChannel(ch);
             }
             Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(mContext, OMNI_NOTIFY_CHANNEL)
                 : new Notification.Builder(mContext);
             builder.setSmallIcon(R.drawable.ic_service_notification)
-                .setContentTitle(title != null ? title : "Termux Omni")
+                .setContentTitle(title != null ? title : "Termux Premium")
                 .setContentText(text != null ? text : "")
                 .setAutoCancel(true);
             nm.notify((int) (System.currentTimeMillis() & 0xffff), builder.build());
@@ -356,7 +356,7 @@ public class OmniApiServer {
             writeScript(binDir, "omni-vibrate", helperHeader +
                 "curl -s -H \"X-Omni-Token: $OMNI_API_TOKEN\" \"http://127.0.0.1:$OMNI_API_PORT/vibrate?ms=${1:-200}\"\n");
             writeScript(binDir, "omni-notify", helperHeader +
-                "curl -s -G -H \"X-Omni-Token: $OMNI_API_TOKEN\" --data-urlencode \"title=${1:-Termux Omni}\" --data-urlencode \"text=${2:-}\" \"http://127.0.0.1:$OMNI_API_PORT/notify\"\n");
+                "curl -s -G -H \"X-Omni-Token: $OMNI_API_TOKEN\" --data-urlencode \"title=${1:-Termux Premium}\" --data-urlencode \"text=${2:-}\" \"http://127.0.0.1:$OMNI_API_PORT/notify\"\n");
             writeScript(binDir, "omni-open-canvas", helperHeader +
                 "curl -s -G -H \"X-Omni-Token: $OMNI_API_TOKEN\" --data-urlencode \"url=${1:-http://localhost:8080}\" \"http://127.0.0.1:$OMNI_API_PORT/canvas/open\"\n");
         } catch (Exception e) {

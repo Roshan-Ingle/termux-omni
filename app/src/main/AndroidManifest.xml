@@ -102,6 +102,18 @@
             android:resizeableActivity="true"
             tools:targetApi="n" />
 
+
+        <activity
+            android:name=".app.omni.OmniCanvasActivity"
+            android:exported="false"
+            android:label="Canvas"
+            android:configChanges="orientation|screenSize|smallestScreenSize|density|screenLayout|keyboard|keyboardHidden|navigation"
+            android:documentLaunchMode="always"
+            android:autoRemoveFromRecents="false"
+            android:resizeableActivity="true"
+            android:theme="@style/Theme.TermuxActivity.DayNight.NoActionBar"
+            tools:targetApi="n" />
+
         <activity
             android:name=".app.activities.SettingsActivity"
             android:exported="true"

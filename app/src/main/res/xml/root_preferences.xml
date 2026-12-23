@@ -2,7 +2,7 @@
 
     <PreferenceCategory
         app:key="omni_controls"
-        app:title="Omni &amp; Appearance">
+        app:title="Appearance &amp; Controls">
 
         <Preference
             app:key="omni_theme"
@@ -11,9 +11,16 @@
             app:persistent="false" />
 
         <SwitchPreferenceCompat
+            app:key="omni_show_composer"
+            app:title="Command Composer Bar"
+            app:summaryOn="Editable input bar active (tap mid-line, cut/copy/paste, fix spelling)"
+            app:summaryOff="Direct terminal typing only"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
             app:key="omni_show_top_bar"
             app:title="Show Top Bar"
-            app:summaryOn="Minimal top bar visible"
+            app:summaryOn="Clean glass top bar visible"
             app:summaryOff="Full-screen terminal (swipe from left edge for drawer)"
             app:defaultValue="true" />
 

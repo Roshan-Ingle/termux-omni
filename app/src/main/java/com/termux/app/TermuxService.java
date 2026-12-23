@@ -3,6 +3,8 @@ package com.termux.app;
 import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationManager;
+import android.widget.RemoteViews;
+import com.termux.app.omni.OmniCanvasActivity;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
@@ -793,61 +795,67 @@ public final class TermuxService extends Service implements AppShell.AppShellCli
     private Notification buildNotification() {
         Resources res = getResources();
 
-        // Set pending intent to be launched when notification is clicked
         Intent notificationIntent = TermuxActivity.newInstance(this);
-        PendingIntent contentIntent = PendingIntent.getActivity(this, 0, notificationIntent, 0);
+        PendingIntent contentIntent = PendingIntent.getActivity(this, 0, notificationIntent,
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
 
-
-        // Set notification text
         int sessionCount = getTermuxSessionsSize();
         int taskCount = mShellManager.mTermuxTasks.size();
-        String notificationText = sessionCount + " session" + (sessionCount == 1 ? "" : "s");
+        String notificationText = sessionCount + " session" + (sessionCount == 1 ? "" : "s") + " active";
         if (taskCount > 0) {
-            notificationText += ", " + taskCount + " task" + (taskCount == 1 ? "" : "s");
+            notificationText += " · " + taskCount + " task" + (taskCount == 1 ? "" : "s");
         }
 
         final boolean wakeLockHeld = mWakeLock != null;
-        if (wakeLockHeld) notificationText += " (wake lock held)";
+        if (wakeLockHeld) notificationText += " · Awake";
 
+        int priority = wakeLockHeld ? Notification.PRIORITY_HIGH : Notification.PRIORITY_LOW;
 
-        // Set notification priority
-        // If holding a wake or wifi lock consider the notification of high priority since it's using power,
-        // otherwise use a low priority
-        int priority = (wakeLockHeld) ? Notification.PRIORITY_HIGH : Notification.PRIORITY_LOW;
-
-
-        // Build the notification
-        Notification.Builder builder =  NotificationUtils.geNotificationBuilder(this,
+        Notification.Builder builder = NotificationUtils.geNotificationBuilder(this,
             TermuxConstants.TERMUX_APP_NOTIFICATION_CHANNEL_ID, priority,
-            TermuxConstants.TERMUX_APP_NAME, notificationText, null,
+            "Termux Premium", notificationText, null,
             contentIntent, null, NotificationUtils.NOTIFICATION_MODE_SILENT);
-        if (builder == null)  return null;
+        if (builder == null) return null;
 
-        // No need to show a timestamp:
         builder.setShowWhen(false);
-
-        // Set notification icon
         builder.setSmallIcon(R.drawable.ic_service_notification);
-
-        // Set background color for small notification icon
-        builder.setColor(0xFF607D8B);
-
-        // TermuxSessions are always ongoing
+        builder.setColor(0xFF0A0A0E);
         builder.setOngoing(true);
 
+        // Unique premium dark titanium custom notification layout on API 24+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            try {
+                RemoteViews customView = new RemoteViews(getPackageName(), R.layout.notification_termux_premium);
+                customView.setTextViewText(R.id.notif_title, "Termux Premium");
+                customView.setTextViewText(R.id.notif_subtitle, notificationText);
+                customView.setTextViewText(R.id.notif_badge, wakeLockHeld ? "AWAKE" : "LIVE");
+                customView.setTextColor(R.id.notif_status_dot, wakeLockHeld ? 0xFFFDE68A : 0xFF6EE7B7);
+                builder.setCustomContentView(customView);
+                builder.setCustomBigContentView(customView);
+                builder.setStyle(new Notification.DecoratedCustomViewStyle());
+            } catch (Throwable ignored) {}
+        }
 
-        // Set Exit button action
-        Intent exitIntent = new Intent(this, TermuxService.class).setAction(TERMUX_SERVICE.ACTION_STOP_SERVICE);
-        builder.addAction(android.R.drawable.ic_delete, res.getString(R.string.notification_action_exit), PendingIntent.getService(this, 0, exitIntent, 0));
+        int serviceFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0;
 
+        // Open New Full-Screen Canvas Tab
+        Intent canvasIntent = new Intent(this, OmniCanvasActivity.class);
+        canvasIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+        canvasIntent.setData(android.net.Uri.parse("termux-canvas://notif/" + System.currentTimeMillis()));
+        builder.addAction(android.R.drawable.ic_menu_view, "Canvas",
+            PendingIntent.getActivity(this, 2, canvasIntent, serviceFlags));
 
-        // Set Wakelock button actions
+        // Wake Lock toggle
         String newWakeAction = wakeLockHeld ? TERMUX_SERVICE.ACTION_WAKE_UNLOCK : TERMUX_SERVICE.ACTION_WAKE_LOCK;
         Intent toggleWakeLockIntent = new Intent(this, TermuxService.class).setAction(newWakeAction);
         String actionTitle = res.getString(wakeLockHeld ? R.string.notification_action_wake_unlock : R.string.notification_action_wake_lock);
         int actionIcon = wakeLockHeld ? android.R.drawable.ic_lock_idle_lock : android.R.drawable.ic_lock_lock;
-        builder.addAction(actionIcon, actionTitle, PendingIntent.getService(this, 0, toggleWakeLockIntent, 0));
+        builder.addAction(actionIcon, actionTitle, PendingIntent.getService(this, 1, toggleWakeLockIntent, serviceFlags));
 
+        // Exit action
+        Intent exitIntent = new Intent(this, TermuxService.class).setAction(TERMUX_SERVICE.ACTION_STOP_SERVICE);
+        builder.addAction(android.R.drawable.ic_delete, res.getString(R.string.notification_action_exit),
+            PendingIntent.getService(this, 0, exitIntent, serviceFlags));
 
         return builder.build();
     }

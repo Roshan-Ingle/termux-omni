@@ -159,7 +159,7 @@ public class ShizukuShellManager {
         if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
             launchShizukuShell();
         } else if (Shizuku.shouldShowRequestPermissionRationale()) {
-            mActivity.showToast("Enable Shizuku permission for Termux Omni in Shizuku app", true);
+            mActivity.showToast("Enable Shizuku permission for Termux Premium in Shizuku app", true);
         } else {
             mLaunchAfterGrant = true;
             Shizuku.requestPermission(SHIZUKU_PERMISSION_REQUEST_CODE);

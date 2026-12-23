@@ -1,17 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- TermuxApp Light DarkActionBar theme. -->
-    <style name="Theme.TermuxApp.Light.DarkActionBar" parent="Theme.Material3.Light"/>
+    <style name="Theme.TermuxApp.Light.DarkActionBar" parent="Theme.Material3.Light">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
     <!-- TermuxApp Light NoActionBar theme. -->
-    <style name="Theme.TermuxApp.Light.NoActionBar" parent="Theme.Material3.Light.NoActionBar"/>
+    <style name="Theme.TermuxApp.Light.NoActionBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
 
     <!-- TermuxApp DayNight DarkActionBar theme. -->
-    <style name="Theme.TermuxApp.DayNight.DarkActionBar" parent="Theme.Material3.DayNight"/>
+    <style name="Theme.TermuxApp.DayNight.DarkActionBar" parent="Theme.Material3.DayNight">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
     <!-- TermuxApp DayNight NoActionBar theme. -->
-    <style name="Theme.TermuxApp.DayNight.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar"/>
+    <style name="Theme.TermuxApp.DayNight.NoActionBar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <item name="android:navigationBarColor">@color/m3_surface</item>
+    </style>
 
-    <!-- TermuxActivity Material 3 Theme (dark terminal workspace with M3 tonal tokens) -->
+    <!-- Termux Premium Pure Black Glass Theme -->
     <style name="Theme.TermuxActivity.DayNight.NoActionBar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <item name="colorPrimary">@color/m3_primary</item>
         <item name="colorOnPrimary">@color/m3_on_primary</item>
         <item name="colorPrimaryContainer">@color/m3_primary_container</item>
@@ -27,7 +49,7 @@
         <item name="colorOutlineVariant">@color/m3_outline_variant</item>
 
         <item name="android:windowBackground">@color/m3_surface</item>
-        <item name="android:statusBarColor">@color/m3_surface_container_low</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
         <item name="android:navigationBarColor">@color/m3_surface</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
@@ -42,7 +64,7 @@
         <item name="extraKeysButtonTextColor">@color/m3_on_surface</item>
         <item name="extraKeysButtonActiveTextColor">@color/m3_primary</item>
         <item name="extraKeysButtonBackgroundColor">@color/m3_surface_container</item>
-        <item name="extraKeysButtonActiveBackgroundColor">@color/m3_secondary_container</item>
+        <item name="extraKeysButtonActiveBackgroundColor">@color/m3_primary_container</item>
     </style>
 
 </resources>

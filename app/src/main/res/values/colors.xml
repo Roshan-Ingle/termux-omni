@@ -1,35 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Ultra-Minimalist Material 3 Dark Surface Tokens -->
-    <color name="m3_surface">#0D1016</color>
-    <color name="m3_surface_container_low">#12161E</color>
-    <color name="m3_surface_container">#171C25</color>
-    <color name="m3_surface_container_high">#1E2430</color>
-    <color name="m3_surface_container_highest">#272F3E</color>
+    <!-- Pure Black OLED Premium Surface Tokens -->
+    <color name="m3_surface">#000000</color>
+    <color name="m3_surface_container_low">#07070A</color>
+    <color name="m3_surface_container">#0F0F14</color>
+    <color name="m3_surface_container_high">#17171F</color>
+    <color name="m3_surface_container_highest">#21212B</color>
 
-    <!-- Quiet Accent Tokens -->
-    <color name="m3_primary">#80CBC4</color>
-    <color name="m3_on_primary">#003733</color>
-    <color name="m3_primary_container">#183D3A</color>
-    <color name="m3_on_primary_container">#B2DFDB</color>
+    <!-- Frosted Glass Outline & Fill Tokens -->
+    <color name="glass_fill">#0FFFFFFF</color>
+    <color name="glass_fill_strong">#1AFFFFFF</color>
+    <color name="glass_stroke">#26FFFFFF</color>
+    <color name="glass_stroke_subtle">#17FFFFFF</color>
+
+    <!-- Crisp Platinum / Monochrome Primary Accent -->
+    <color name="m3_primary">#FFFFFF</color>
+    <color name="m3_on_primary">#000000</color>
+    <color name="m3_primary_container">#1E2028</color>
+    <color name="m3_on_primary_container">#FFFFFF</color>
 
     <!-- Secondary & Tertiary Containers -->
-    <color name="m3_secondary_container">#1E293B</color>
-    <color name="m3_on_secondary_container">#C5DAFF</color>
-    <color name="m3_tertiary_container">#2A233D</color>
-    <color name="m3_on_tertiary_container">#DFCCFF</color>
+    <color name="m3_secondary_container">#16181F</color>
+    <color name="m3_on_secondary_container">#E4E4E7</color>
+    <color name="m3_tertiary_container">#1C1B24</color>
+    <color name="m3_on_tertiary_container">#E4E4E7</color>
 
     <!-- Status Tokens -->
-    <color name="m3_ready_container">#153024</color>
-    <color name="m3_ready_on_container">#7CF2AE</color>
-    <color name="m3_warn_container">#332A14</color>
-    <color name="m3_warn_on_container">#FFE082</color>
-    <color name="m3_error_container">#3B1B1F</color>
-    <color name="m3_on_error_container">#FFB4AB</color>
+    <color name="m3_ready_container">#0D261A</color>
+    <color name="m3_ready_on_container">#6EE7B7</color>
+    <color name="m3_warn_container">#291F0A</color>
+    <color name="m3_warn_on_container">#FDE68A</color>
+    <color name="m3_error_container">#2D1216</color>
+    <color name="m3_on_error_container">#FCA5A5</color>
 
-    <!-- Text & Hairline Outlines -->
-    <color name="m3_on_surface">#E6EAF2</color>
-    <color name="m3_on_surface_variant">#8B95A8</color>
-    <color name="m3_outline">#3B4457</color>
-    <color name="m3_outline_variant">#1F2531</color>
+    <!-- Text & Outlines -->
+    <color name="m3_on_surface">#F4F4F5</color>
+    <color name="m3_on_surface_variant">#8B8F9A</color>
+    <color name="m3_outline">#2E303A</color>
+    <color name="m3_outline_variant">#1D1F27</color>
 </resources>

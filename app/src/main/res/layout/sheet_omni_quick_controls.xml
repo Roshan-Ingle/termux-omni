@@ -3,25 +3,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/m3_surface_container_low"
+    android:background="@drawable/bg_glass_sheet"
     android:orientation="vertical"
     android:paddingHorizontal="16dp"
     android:paddingTop="12dp"
-    android:paddingBottom="20dp">
+    android:paddingBottom="22dp">
 
     <!-- Subtle drag handle -->
     <View
         android:layout_width="36dp"
-        android:layout_height="4dp"
+        android:layout_height="3.5dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="14dp"
-        android:background="@color/m3_outline" />
+        android:background="@color/glass_stroke" />
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="14dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -29,7 +29,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Quick Controls"
+            android:fontFamily="@font/inter"
+            android:text="Termux Premium"
             android:textColor="@color/m3_on_surface"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -39,6 +40,7 @@
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
             android:layout_height="34dp"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
@@ -46,13 +48,13 @@
             android:paddingHorizontal="14dp"
             android:text="All Settings"
             android:textAllCaps="false"
-            android:textColor="@color/m3_on_primary_container"
+            android:textColor="@color/m3_on_primary"
             android:textSize="12sp"
-            app:backgroundTint="@color/m3_primary_container"
+            app:backgroundTint="@color/m3_primary"
             app:cornerRadius="17dp" />
     </LinearLayout>
 
-    <!-- Row 1: Canvas + Theme -->
+    <!-- Row 1: New Canvas Tab + Color Theme -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -61,37 +63,37 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_canvas_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:text="Canvas"
+            android:text="New Canvas Tab ↗"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_theme_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Color Theme"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
     </LinearLayout>
 
-    <!-- Row 2: Keyboard + Extra Keys -->
+    <!-- Row 2: Composer + Extra Keys -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -99,38 +101,38 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/sheet_keyboard_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            android:id="@+id/sheet_composer_button"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:text="Keyboard"
+            android:text="Composer · On"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_extra_keys_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Extra Keys"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
     </LinearLayout>
 
-    <!-- Row 3: Shizuku + Keep Screen On -->
+    <!-- Row 3: Shizuku + Keep Awake -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -139,72 +141,88 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_shizuku_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Shizuku · Off"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_keep_screen_on_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Keep Awake"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:backgroundTint="@color/m3_surface_container"
-            app:cornerRadius="14dp" />
+            android:textSize="12.5sp" />
     </LinearLayout>
 
-    <!-- Row 4: Session actions -->
+    <!-- Row 4: Keyboard + Reset -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/sheet_new_session_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:id="@+id/sheet_keyboard_button"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="42dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_pill"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:text="New Session"
+            android:text="Keyboard"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface"
-            android:textSize="13sp"
-            app:cornerRadius="14dp"
-            app:strokeColor="@color/m3_outline_variant" />
+            android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_reset_session_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_height="42dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_glass_pill"
+            android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Reset Terminal"
             android:textAllCaps="false"
             android:textColor="@color/m3_on_surface_variant"
-            android:textSize="13sp"
-            app:cornerRadius="14dp"
-            app:strokeColor="@color/m3_outline_variant" />
+            android:textSize="12.5sp" />
     </LinearLayout>
+
+    <!-- Row 5: New Session -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/sheet_new_session_button"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_glass_pill"
+        android:fontFamily="@font/inter"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="+ New Terminal Session"
+        android:textAllCaps="false"
+        android:textColor="@color/m3_on_surface"
+        android:textSize="12.5sp" />
 
 </LinearLayout>

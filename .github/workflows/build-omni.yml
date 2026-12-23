@@ -1,4 +1,4 @@
-name: Build Termux Omni APK
+name: Build Termux Premium APK
 
 on:
   push:
@@ -23,10 +23,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Download Inter font weights
+        run: |
+          mkdir -p app/src/main/res/font
+          curl -fsSL "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf" -o app/src/main/res/font/inter_regular.ttf
+          curl -fsSL "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf" -o app/src/main/res/font/inter_medium.ttf
+          curl -fsSL "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf" -o app/src/main/res/font/inter_semibold.ttf
+          curl -fsSL "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf" -o app/src/main/res/font/inter_bold.ttf
+          ls -lh app/src/main/res/font/
+
       - name: Grant Gradle Wrapper execute permission
         run: chmod +x gradlew
 
-      - name: Build Termux Omni Debug APKs (apt-android-7)
+      - name: Build Termux Premium Debug APKs (apt-android-7)
         env:
           TERMUX_PACKAGE_VARIANT: apt-android-7
           TERMUX_SPLIT_APKS_FOR_DEBUG_BUILDS: "1"
@@ -41,21 +50,21 @@ jobs:
         run: |
           ARM64_APK=$(ls app/build/outputs/apk/debug/*arm64-v8a.apk | head -n 1)
           UNIV_APK=$(ls app/build/outputs/apk/debug/*universal.apk | head -n 1)
-          gh release delete v1.2.0 --yes --cleanup-tag || true
-          gh release create v1.2.0 "$ARM64_APK" "$UNIV_APK" \
-            --title "Termux Omni v1.2.0" \
-            --notes "Ultra-minimalist UI redesign, Quick Controls sheet, and unified Settings screen (v0.120.0, versionCode 120). Installs directly over v1.1.0 without uninstalling or losing data."
+          gh release delete v2.0.0 --yes --cleanup-tag || true
+          gh release create v2.0.0 "$ARM64_APK" "$UNIV_APK" \
+            --title "Termux Premium v2.0.0" \
+            --notes "Pure black glass UI with Inter typography, Command Composer bar for mid-line edit/cut/copy/paste/spellcheck, full-screen Canvas tabs in Recent Apps, renamed to Termux Premium, and custom premium notification (v0.121.0, versionCode 121). Installs directly over v1.2.0 without losing data."
 
       - name: Upload arm64-v8a APK
         uses: actions/upload-artifact@v4
         with:
-          name: termux-omni-arm64-v8a
+          name: termux-premium-arm64-v8a
           path: app/build/outputs/apk/debug/*arm64-v8a.apk
           if-no-files-found: error
 
       - name: Upload universal APK
         uses: actions/upload-artifact@v4
         with:
-          name: termux-omni-universal
+          name: termux-premium-universal
           path: app/build/outputs/apk/debug/*universal.apk
           if-no-files-found: error
