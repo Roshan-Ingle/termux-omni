@@ -743,16 +743,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             });
         }
 
-        Button composerBtn = view.findViewById(R.id.sheet_composer_button);
-        if (composerBtn != null) {
-            boolean enabled = OmniPrefs.isShowComposer(this);
-            composerBtn.setText(enabled ? "Composer · On" : "Composer · Off");
-            composerBtn.setOnClickListener(v -> {
-                sheet.dismiss();
-                OmniPrefs.setShowComposer(this, !enabled);
-                    });
-        }
-
         View keyboardBtn = view.findViewById(R.id.sheet_keyboard_button);
         if (keyboardBtn != null) {
             keyboardBtn.setOnClickListener(v -> {
