@@ -707,7 +707,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         TerminalSession current = getCurrentSession();
         String title = "Session 1";
         if (mTermuxService != null && current != null) {
-            java.util.List<com.termux.shared.shell.command.runner.terminal.TermuxSession> sessions = mTermuxService.getTermuxSessions();
+            java.util.List<com.termux.shared.termux.shell.command.runner.terminal.TermuxSession> sessions = mTermuxService.getTermuxSessions();
             int idx = -1;
             for (int i = 0; i < sessions.size(); i++) {
                 if (sessions.get(i).getTerminalSession() == current) {
@@ -730,7 +730,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             getDrawer().openDrawer(Gravity.LEFT);
             return;
         }
-        java.util.List<com.termux.shared.shell.command.runner.terminal.TermuxSession> termuxSessions = mTermuxService.getTermuxSessions();
+        java.util.List<com.termux.shared.termux.shell.command.runner.terminal.TermuxSession> termuxSessions = mTermuxService.getTermuxSessions();
         String[] labels = new String[termuxSessions.size() + 1];
         for (int i = 0; i < termuxSessions.size(); i++) {
             TerminalSession s = termuxSessions.get(i).getTerminalSession();
