@@ -29,7 +29,11 @@ import android.widget.Toast;
 
 import com.termux.R;
 import com.termux.app.api.file.FileReceiverActivity;
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.termux.app.omni.OmniApiServer;
+import com.termux.app.omni.OmniPrefs;
 import com.termux.app.omni.OmniThemeManager;
 import com.termux.app.omni.OmniWebViewController;
 import com.termux.app.omni.ShizukuShellManager;
@@ -324,6 +328,14 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
         if (mTermuxTerminalViewClient != null)
             mTermuxTerminalViewClient.onResume();
+
+        applyTopBarVisibility();
+        if (mOmniWebViewController != null) {
+            mOmniWebViewController.syncDefaultUrlIfUnloaded();
+        }
+        if (mTerminalView != null && mPreferences != null) {
+            mTerminalView.setKeepScreenOn(mPreferences.shouldKeepScreenOn());
+        }
 
         // Check if a crash happened on last run of the app or if a plugin crashed and show a
         // notification with the crash details if it did
@@ -632,31 +644,131 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             canvasBtn.setOnClickListener(v -> mOmniWebViewController.toggle());
         }
 
-        View themeBtn = findViewById(R.id.omni_theme_button);
-        if (themeBtn != null) {
-            themeBtn.setOnClickListener(v -> OmniThemeManager.showThemePickerDialog(this));
+        View moreBtn = findViewById(R.id.omni_more_button);
+        if (moreBtn != null) {
+            moreBtn.setOnClickListener(v -> showQuickControlsSheet());
         }
 
-        View drawerThemeBtn = findViewById(R.id.drawer_theme_button);
-        if (drawerThemeBtn != null) {
-            drawerThemeBtn.setOnClickListener(v -> {
-                getDrawer().closeDrawers();
+        applyTopBarVisibility();
+    }
+
+    private void applyTopBarVisibility() {
+        boolean show = OmniPrefs.isShowTopBar(this);
+        View topBar = findViewById(R.id.omni_top_bar);
+        View divider = findViewById(R.id.omni_top_bar_divider);
+        int vis = show ? View.VISIBLE : View.GONE;
+        if (topBar != null) topBar.setVisibility(vis);
+        if (divider != null) divider.setVisibility(vis);
+    }
+
+    private void showQuickControlsSheet() {
+        BottomSheetDialog sheet = new BottomSheetDialog(this);
+        View view = getLayoutInflater().inflate(R.layout.sheet_omni_quick_controls, null);
+        sheet.setContentView(view);
+
+        View settingsBtn = view.findViewById(R.id.sheet_settings_button);
+        if (settingsBtn != null) {
+            settingsBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                ActivityUtils.startActivity(this, new Intent(this, SettingsActivity.class));
+            });
+        }
+
+        Button canvasBtn = view.findViewById(R.id.sheet_canvas_button);
+        if (canvasBtn != null) {
+            boolean canvasOpen = mOmniWebViewController != null && mOmniWebViewController.isVisible();
+            canvasBtn.setText(canvasOpen ? "Canvas · On" : "Canvas");
+            if (canvasOpen) {
+                canvasBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
+                canvasBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
+            }
+            canvasBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                if (mOmniWebViewController != null) mOmniWebViewController.toggle();
+            });
+        }
+
+        View themeBtn = view.findViewById(R.id.sheet_theme_button);
+        if (themeBtn != null) {
+            themeBtn.setOnClickListener(v -> {
+                sheet.dismiss();
                 OmniThemeManager.showThemePickerDialog(this);
             });
         }
 
-        View drawerCanvasBtn = findViewById(R.id.drawer_canvas_button);
-        if (drawerCanvasBtn != null) {
-            drawerCanvasBtn.setOnClickListener(v -> {
-                getDrawer().closeDrawers();
-                mOmniWebViewController.toggle();
+        View keyboardBtn = view.findViewById(R.id.sheet_keyboard_button);
+        if (keyboardBtn != null) {
+            keyboardBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                mTermuxTerminalViewClient.onToggleSoftKeyboardRequest();
             });
         }
+
+        Button extraKeysBtn = view.findViewById(R.id.sheet_extra_keys_button);
+        if (extraKeysBtn != null) {
+            boolean showing = mPreferences != null && mPreferences.shouldShowTerminalToolbar();
+            extraKeysBtn.setText(showing ? "Extra Keys · On" : "Extra Keys");
+            if (showing) {
+                extraKeysBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
+                extraKeysBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
+            }
+            extraKeysBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                toggleTerminalToolbar();
+            });
+        }
+
+        Button shizukuBtn = view.findViewById(R.id.sheet_shizuku_button);
+        if (shizukuBtn != null) {
+            if (ShizukuShellManager.hasShizukuPermissionStatic()) {
+                shizukuBtn.setText("Shizuku · Ready");
+                shizukuBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_ready_container)));
+                shizukuBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_ready_on_container));
+            } else if (ShizukuShellManager.isShizukuRunningStatic()) {
+                shizukuBtn.setText("Shizuku · Grant");
+                shizukuBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_warn_container)));
+                shizukuBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_warn_on_container));
+            } else {
+                shizukuBtn.setText("Shizuku · Off");
+            }
+            shizukuBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                if (mShizukuShellManager != null) mShizukuShellManager.onShizukuButtonClicked();
+            });
+        }
+
+        Button keepAwakeBtn = view.findViewById(R.id.sheet_keep_screen_on_button);
+        if (keepAwakeBtn != null) {
+            boolean keepOn = mTerminalView != null && mTerminalView.getKeepScreenOn();
+            keepAwakeBtn.setText(keepOn ? "Keep Awake · On" : "Keep Awake");
+            if (keepOn) {
+                keepAwakeBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.m3_primary_container)));
+                keepAwakeBtn.setTextColor(ContextCompat.getColor(this, R.color.m3_on_primary_container));
+            }
+            keepAwakeBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                toggleKeepScreenOn();
+            });
+        }
+
+        View newSessionBtn = view.findViewById(R.id.sheet_new_session_button);
+        if (newSessionBtn != null) {
+            newSessionBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                mTermuxTerminalSessionActivityClient.addNewSession(false, null);
+            });
+        }
+
+        View resetSessionBtn = view.findViewById(R.id.sheet_reset_session_button);
+        if (resetSessionBtn != null) {
+            resetSessionBtn.setOnClickListener(v -> {
+                sheet.dismiss();
+                onResetTerminalSession(getCurrentSession());
+            });
+        }
+
+        sheet.show();
     }
-
-
-
-
 
     @SuppressLint("RtlHardcoded")
     @Override

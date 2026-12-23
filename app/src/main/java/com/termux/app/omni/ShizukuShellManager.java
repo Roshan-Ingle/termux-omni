@@ -88,7 +88,7 @@ public class ShizukuShellManager {
         mStatusButton = null;
     }
 
-    public boolean isShizukuRunning() {
+    public static boolean isShizukuRunningStatic() {
         try {
             return Shizuku.pingBinder();
         } catch (Throwable t) {
@@ -96,9 +96,9 @@ public class ShizukuShellManager {
         }
     }
 
-    public boolean hasShizukuPermission() {
+    public static boolean hasShizukuPermissionStatic() {
         try {
-            return isShizukuRunning()
+            return isShizukuRunningStatic()
                 && !Shizuku.isPreV11()
                 && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
         } catch (Throwable t) {
@@ -106,24 +106,42 @@ public class ShizukuShellManager {
         }
     }
 
+    public static String getStatusLabel() {
+        if (hasShizukuPermissionStatic()) {
+            return "Ready · Tap to launch shell";
+        } else if (isShizukuRunningStatic()) {
+            return "Running · Tap to grant permission";
+        } else {
+            return "Offline · Start Shizuku service first";
+        }
+    }
+
+    public boolean isShizukuRunning() {
+        return isShizukuRunningStatic();
+    }
+
+    public boolean hasShizukuPermission() {
+        return hasShizukuPermissionStatic();
+    }
+
     public void updateButtonState() {
         if (mStatusButton == null) return;
         if (hasShizukuPermission()) {
-            mStatusButton.setText("Shizuku: Ready");
+            mStatusButton.setText("Shizuku · Ready");
             mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(mActivity, R.color.m3_ready_container)));
             mStatusButton.setTextColor(
                 ContextCompat.getColor(mActivity, R.color.m3_ready_on_container));
         } else if (isShizukuRunning()) {
-            mStatusButton.setText("Shizuku: Grant");
+            mStatusButton.setText("Shizuku · Grant");
             mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(mActivity, R.color.m3_warn_container)));
             mStatusButton.setTextColor(
                 ContextCompat.getColor(mActivity, R.color.m3_warn_on_container));
         } else {
-            mStatusButton.setText("Shizuku: Off");
+            mStatusButton.setText("Shizuku · Off");
             mStatusButton.setBackgroundTintList(ColorStateList.valueOf(
-                ContextCompat.getColor(mActivity, R.color.m3_surface_container_high)));
+                ContextCompat.getColor(mActivity, R.color.m3_surface_container)));
             mStatusButton.setTextColor(
                 ContextCompat.getColor(mActivity, R.color.m3_on_surface_variant));
         }

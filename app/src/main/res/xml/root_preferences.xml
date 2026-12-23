@@ -1,49 +1,128 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <Preference
-        app:key="termux"
-        app:title="@string/termux_preferences_title"
-        app:summary="@string/termux_preferences_summary"
-        app:fragment="com.termux.app.fragments.settings.TermuxPreferencesFragment"/>
+    <PreferenceCategory
+        app:key="omni_controls"
+        app:title="Omni &amp; Appearance">
 
-    <Preference
-        app:key="termux_api"
-        app:title="@string/termux_api_preferences_title"
-        app:summary="@string/termux_api_preferences_summary"
-        app:isPreferenceVisible="false"
-        app:fragment="com.termux.app.fragments.settings.TermuxAPIPreferencesFragment"/>
+        <Preference
+            app:key="omni_theme"
+            app:title="Color Theme"
+            app:summary="Choose a built-in terminal color scheme"
+            app:persistent="false" />
 
-    <Preference
-        app:key="termux_float"
-        app:title="@string/termux_float_preferences_title"
-        app:summary="@string/termux_float_preferences_summary"
-        app:isPreferenceVisible="false"
-        app:fragment="com.termux.app.fragments.settings.TermuxFloatPreferencesFragment"/>
+        <SwitchPreferenceCompat
+            app:key="omni_show_top_bar"
+            app:title="Show Top Bar"
+            app:summaryOn="Minimal top bar visible"
+            app:summaryOff="Full-screen terminal (swipe from left edge for drawer)"
+            app:defaultValue="true" />
 
-    <Preference
-        app:key="termux_tasker"
-        app:title="@string/termux_tasker_preferences_title"
-        app:summary="@string/termux_tasker_preferences_summary"
-        app:isPreferenceVisible="false"
-        app:fragment="com.termux.app.fragments.settings.TermuxTaskerPreferencesFragment"/>
+        <Preference
+            app:key="omni_canvas_default_url"
+            app:title="Default Canvas URL"
+            app:summary="http://localhost:8080"
+            app:persistent="false" />
 
-    <Preference
-        app:key="termux_widget"
-        app:title="@string/termux_widget_preferences_title"
-        app:summary="@string/termux_widget_preferences_summary"
-        app:isPreferenceVisible="false"
-        app:fragment="com.termux.app.fragments.settings.TermuxWidgetPreferencesFragment"/>
+        <Preference
+            app:key="omni_shizuku_status"
+            app:title="Shizuku Shell"
+            app:summary="Tap to check status"
+            app:persistent="false" />
 
-    <Preference
-        app:key="about"
-        app:title="@string/about_preference_title"
-        app:persistent="false"/>
-    <!-- app:layout="@layout/preference_markdown_text" -->
+    </PreferenceCategory>
 
-    <Preference
-        app:key="donate"
-        app:title="@string/donate_preference_title"
-        app:persistent="false"
-        app:isPreferenceVisible="false"/>
+    <PreferenceCategory
+        app:key="terminal_controls"
+        app:title="Terminal &amp; Keyboard">
+
+        <SwitchPreferenceCompat
+            app:key="show_terminal_toolbar"
+            app:title="Show Extra Keys Bar"
+            app:summaryOn="Extra keys toolbar is shown above keyboard"
+            app:summaryOff="Extra keys toolbar is hidden" />
+
+        <SwitchPreferenceCompat
+            app:key="soft_keyboard_enabled"
+            app:title="@string/termux_soft_keyboard_enabled_title"
+            app:summaryOn="@string/termux_soft_keyboard_enabled_on"
+            app:summaryOff="@string/termux_soft_keyboard_enabled_off" />
+
+        <SwitchPreferenceCompat
+            app:key="soft_keyboard_enabled_only_if_no_hardware"
+            app:title="@string/termux_soft_keyboard_enabled_only_if_no_hardware_title"
+            app:summaryOn="@string/termux_soft_keyboard_enabled_only_if_no_hardware_on"
+            app:summaryOff="@string/termux_soft_keyboard_enabled_only_if_no_hardware_off" />
+
+        <SwitchPreferenceCompat
+            app:key="terminal_margin_adjustment"
+            app:title="@string/termux_terminal_view_terminal_margin_adjustment_title"
+            app:summaryOn="@string/termux_terminal_view_terminal_margin_adjustment_on"
+            app:summaryOff="@string/termux_terminal_view_terminal_margin_adjustment_off" />
+
+        <SwitchPreferenceCompat
+            app:key="keep_screen_on"
+            app:title="Keep Screen On"
+            app:summaryOn="Screen stays awake while terminal is open"
+            app:summaryOff="Screen follows system sleep timeout" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="plugins"
+        app:title="Plugins"
+        app:isPreferenceVisible="false">
+
+        <Preference
+            app:key="termux_api"
+            app:title="@string/termux_api_preferences_title"
+            app:summary="@string/termux_api_preferences_summary"
+            app:isPreferenceVisible="false"
+            app:fragment="com.termux.app.fragments.settings.TermuxAPIPreferencesFragment"/>
+
+        <Preference
+            app:key="termux_float"
+            app:title="@string/termux_float_preferences_title"
+            app:summary="@string/termux_float_preferences_summary"
+            app:isPreferenceVisible="false"
+            app:fragment="com.termux.app.fragments.settings.TermuxFloatPreferencesFragment"/>
+
+        <Preference
+            app:key="termux_tasker"
+            app:title="@string/termux_tasker_preferences_title"
+            app:summary="@string/termux_tasker_preferences_summary"
+            app:isPreferenceVisible="false"
+            app:fragment="com.termux.app.fragments.settings.TermuxTaskerPreferencesFragment"/>
+
+        <Preference
+            app:key="termux_widget"
+            app:title="@string/termux_widget_preferences_title"
+            app:summary="@string/termux_widget_preferences_summary"
+            app:isPreferenceVisible="false"
+            app:fragment="com.termux.app.fragments.settings.TermuxWidgetPreferencesFragment"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="advanced"
+        app:title="Advanced">
+
+        <Preference
+            app:key="termux_debugging"
+            app:title="@string/termux_debugging_preferences_title"
+            app:summary="@string/termux_debugging_preferences_summary"
+            app:fragment="com.termux.app.fragments.settings.termux.DebuggingPreferencesFragment"/>
+
+        <Preference
+            app:key="about"
+            app:title="@string/about_preference_title"
+            app:persistent="false"/>
+
+        <Preference
+            app:key="donate"
+            app:title="@string/donate_preference_title"
+            app:persistent="false"
+            app:isPreferenceVisible="false"/>
+
+    </PreferenceCategory>
 
 </PreferenceScreen>

@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material 3 Dark Tonal Surface Tokens -->
-    <color name="m3_surface">#0F1218</color>
-    <color name="m3_surface_container_low">#141820</color>
-    <color name="m3_surface_container">#1A1F29</color>
-    <color name="m3_surface_container_high">#222834</color>
-    <color name="m3_surface_container_highest">#2C3342</color>
+    <!-- Ultra-Minimalist Material 3 Dark Surface Tokens -->
+    <color name="m3_surface">#0D1016</color>
+    <color name="m3_surface_container_low">#12161E</color>
+    <color name="m3_surface_container">#171C25</color>
+    <color name="m3_surface_container_high">#1E2430</color>
+    <color name="m3_surface_container_highest">#272F3E</color>
 
-    <!-- Primary & Tonal Accent Tokens -->
+    <!-- Quiet Accent Tokens -->
     <color name="m3_primary">#80CBC4</color>
     <color name="m3_on_primary">#003733</color>
-    <color name="m3_primary_container">#1E4D49</color>
+    <color name="m3_primary_container">#183D3A</color>
     <color name="m3_on_primary_container">#B2DFDB</color>
 
     <!-- Secondary & Tertiary Containers -->
-    <color name="m3_secondary_container">#243146</color>
+    <color name="m3_secondary_container">#1E293B</color>
     <color name="m3_on_secondary_container">#C5DAFF</color>
-    <color name="m3_tertiary_container">#352A4D</color>
+    <color name="m3_tertiary_container">#2A233D</color>
     <color name="m3_on_tertiary_container">#DFCCFF</color>
 
     <!-- Status Tokens -->
-    <color name="m3_ready_container">#183B2B</color>
+    <color name="m3_ready_container">#153024</color>
     <color name="m3_ready_on_container">#7CF2AE</color>
-    <color name="m3_warn_container">#3D3218</color>
+    <color name="m3_warn_container">#332A14</color>
     <color name="m3_warn_on_container">#FFE082</color>
-    <color name="m3_error_container">#472024</color>
+    <color name="m3_error_container">#3B1B1F</color>
     <color name="m3_on_error_container">#FFB4AB</color>
 
-    <!-- Text & Outline -->
+    <!-- Text & Hairline Outlines -->
     <color name="m3_on_surface">#E6EAF2</color>
-    <color name="m3_on_surface_variant">#A6B0C3</color>
-    <color name="m3_outline">#485266</color>
-    <color name="m3_outline_variant">#2A313F</color>
+    <color name="m3_on_surface_variant">#8B95A8</color>
+    <color name="m3_outline">#3B4457</color>
+    <color name="m3_outline_variant">#1F2531</color>
 </resources>

@@ -29,8 +29,6 @@ import com.termux.app.TermuxActivity;
  */
 public class OmniWebViewController {
 
-    private static final String DEFAULT_URL = "http://localhost:8080";
-
     private final TermuxActivity mActivity;
     private View mPanelContainer;
     private WebView mWebView;
@@ -56,7 +54,7 @@ public class OmniWebViewController {
             return;
         }
 
-        mWebView.setBackgroundColor(Color.parseColor("#0F1218"));
+        mWebView.setBackgroundColor(Color.parseColor("#0D1016"));
 
         WebSettings settings = mWebView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -85,13 +83,14 @@ public class OmniWebViewController {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request != null && request.isForMainFrame()) {
-                    String failedUrl = request.getUrl() != null ? request.getUrl().toString() : DEFAULT_URL;
+                    String defaultUrl = OmniPrefs.getDefaultCanvasUrl(mActivity);
+                    String failedUrl = request.getUrl() != null ? request.getUrl().toString() : defaultUrl;
                     showDarkOfflinePage(failedUrl);
                 }
             }
         });
 
-        mUrlInput.setText(DEFAULT_URL);
+        mUrlInput.setText(OmniPrefs.getDefaultCanvasUrl(mActivity));
         mUrlInput.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_GO
                 || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN)) {
@@ -121,6 +120,12 @@ public class OmniWebViewController {
         updateCanvasButtonState();
     }
 
+    public void syncDefaultUrlIfUnloaded() {
+        if (!mHasLoadedOnce && mUrlInput != null) {
+            mUrlInput.setText(OmniPrefs.getDefaultCanvasUrl(mActivity));
+        }
+    }
+
     private void showDarkOfflinePage(@NonNull String targetUrl) {
         if (mWebView == null) return;
         String safeUrl = targetUrl
@@ -131,17 +136,17 @@ public class OmniWebViewController {
         String html =
             "<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>" +
             "<style>" +
-            "body{margin:0;background:#0F1218;color:#E6EAF2;font-family:-apple-system,Roboto,sans-serif;padding:20px;}" +
-            ".card{background:#1A1F29;border:1px solid #2A313F;border-radius:20px;padding:18px;}" +
-            ".tag{display:inline-block;background:#243146;color:#C5DAFF;font-size:12px;padding:4px 10px;border-radius:12px;margin-bottom:10px;}" +
-            "h3{margin:4px 0 8px;font-size:17px;color:#E6EAF2;}" +
-            "p{margin:0 0 12px;font-size:13px;line-height:1.45;color:#A6B0C3;}" +
-            "code{display:block;background:#141820;border:1px solid #2A313F;border-radius:12px;padding:10px 12px;color:#80CBC4;font-size:12px;overflow-x:auto;}" +
+            "body{margin:0;background:#0D1016;color:#E6EAF2;font-family:-apple-system,Roboto,sans-serif;padding:20px;}" +
+            ".card{background:#151A22;border:1px solid #242A36;border-radius:16px;padding:16px;}" +
+            ".tag{display:inline-block;background:#1E293B;color:#93C5FD;font-size:11px;padding:3px 9px;border-radius:10px;margin-bottom:8px;}" +
+            "h3{margin:4px 0 6px;font-size:15px;color:#E6EAF2;}" +
+            "p{margin:0 0 10px;font-size:12.5px;line-height:1.45;color:#94A3B8;}" +
+            "code{display:block;background:#0D1016;border:1px solid #242A36;border-radius:10px;padding:9px 12px;color:#80CBC4;font-size:12px;overflow-x:auto;}" +
             "</style></head><body>" +
             "<div class='card'>" +
-            "<span class='tag'>Canvas Ready</span>" +
-            "<h3>No server listening at " + safeUrl + "</h3>" +
-            "<p>Start a local server in the terminal below, then tap Reload or a port pill above.</p>" +
+            "<span class='tag'>Canvas</span>" +
+            "<h3>Nothing listening at " + safeUrl + "</h3>" +
+            "<p>Start a local server in the terminal below, then tap Reload or a port chip above.</p>" +
             "<code>python3 -m http.server 8080</code>" +
             "</div></body></html>";
         mWebView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
@@ -191,10 +196,9 @@ public class OmniWebViewController {
             mCanvasToggleButton.setTextColor(
                 ContextCompat.getColor(mActivity, R.color.m3_on_primary_container));
         } else {
-            mCanvasToggleButton.setBackgroundTintList(ColorStateList.valueOf(
-                ContextCompat.getColor(mActivity, R.color.m3_secondary_container)));
+            mCanvasToggleButton.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
             mCanvasToggleButton.setTextColor(
-                ContextCompat.getColor(mActivity, R.color.m3_on_secondary_container));
+                ContextCompat.getColor(mActivity, R.color.m3_on_surface_variant));
         }
     }
 
@@ -220,9 +224,10 @@ public class OmniWebViewController {
 
     @NonNull
     private String normalizeUrl(@Nullable String raw) {
-        if (raw == null) return DEFAULT_URL;
+        String fallback = OmniPrefs.getDefaultCanvasUrl(mActivity);
+        if (raw == null) return fallback;
         String trimmed = raw.trim();
-        if (trimmed.isEmpty()) return DEFAULT_URL;
+        if (trimmed.isEmpty()) return fallback;
         if (trimmed.startsWith(":")) {
             return "http://localhost" + trimmed;
         }

@@ -1,10 +1,11 @@
 <com.google.android.material.textview.MaterialTextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/session_title"
     android:layout_width="match_parent"
-    android:layout_height="48dp"
+    android:layout_height="44dp"
     android:background="@drawable/session_background_selected"
-    android:ellipsize="marquee"
+    android:ellipsize="end"
     android:gravity="start|center_vertical"
-    android:paddingHorizontal="24dp"
+    android:maxLines="1"
+    android:paddingHorizontal="16dp"
     android:textColor="@color/m3_on_surface"
-    android:textSize="14sp" />
+    android:textSize="13.5sp" />
