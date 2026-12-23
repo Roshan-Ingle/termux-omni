@@ -328,9 +328,6 @@ public class SettingsActivity extends AppCompatActivity {
                 case OmniPrefs.KEY_SHOW_TOP_BAR:
                     OmniPrefs.setShowTopBar(mContext, value);
                     break;
-                case OmniPrefs.KEY_SHOW_COMPOSER:
-                    OmniPrefs.setShowComposer(mContext, value);
-                    break;
                 case "show_terminal_toolbar":
                     if (mPreferences != null) mPreferences.setShowTerminalToolbar(value);
                     break;
@@ -357,8 +354,6 @@ public class SettingsActivity extends AppCompatActivity {
             switch (key) {
                 case OmniPrefs.KEY_SHOW_TOP_BAR:
                     return OmniPrefs.isShowTopBar(mContext);
-                case OmniPrefs.KEY_SHOW_COMPOSER:
-                    return OmniPrefs.isShowComposer(mContext);
                 case "show_terminal_toolbar":
                     return mPreferences != null ? mPreferences.shouldShowTerminalToolbar() : defValue;
                 case "soft_keyboard_enabled":

@@ -11,13 +11,6 @@
             app:persistent="false" />
 
         <SwitchPreferenceCompat
-            app:key="omni_show_composer"
-            app:title="Command Composer Bar"
-            app:summaryOn="Editable input bar active (tap mid-line, cut/copy/paste, fix spelling)"
-            app:summaryOff="Direct terminal typing only"
-            app:defaultValue="true" />
-
-        <SwitchPreferenceCompat
             app:key="omni_show_top_bar"
             app:title="Show Top Bar"
             app:summaryOn="Clean glass top bar visible"

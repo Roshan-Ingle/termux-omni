@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/m3_surface"
+    android:background="#000000"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Pure Black Glass Browser Bar -->
+    <!-- Clean Minimal Pure-Black Browser Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:background="@color/m3_surface"
+        android:layout_height="48dp"
+        android:background="#000000"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="8dp">
+        android:paddingHorizontal="6dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/canvas_back_button"
             style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_glass_pill"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -28,16 +28,15 @@
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="‹"
-            android:textColor="@color/m3_on_surface"
-            android:textSize="18sp" />
+            android:textColor="#D4D4D8"
+            android:textSize="20sp"
+            app:cornerRadius="18dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/canvas_forward_button"
             style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:layout_marginStart="4dp"
-            android:background="@drawable/bg_glass_pill"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -45,13 +44,14 @@
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="›"
-            android:textColor="@color/m3_on_surface_variant"
-            android:textSize="18sp" />
+            android:textColor="#71717A"
+            android:textSize="20sp"
+            app:cornerRadius="18dp" />
 
         <EditText
             android:id="@+id/canvas_url_input"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="34dp"
             android:layout_marginHorizontal="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_glass_input"
@@ -62,18 +62,16 @@
             android:inputType="textUri"
             android:paddingHorizontal="12dp"
             android:singleLine="true"
-            android:textColor="@color/m3_on_surface"
-            android:textColorHint="@color/m3_on_surface_variant"
+            android:textColor="#F4F4F5"
+            android:textColorHint="#71717A"
             android:textIsSelectable="true"
             android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/canvas_reload_button"
             style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:layout_marginEnd="4dp"
-            android:background="@drawable/bg_glass_pill"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -81,15 +79,15 @@
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="↻"
-            android:textColor="@color/m3_on_surface"
-            android:textSize="15sp" />
+            android:textColor="#D4D4D8"
+            android:textSize="15sp"
+            app:cornerRadius="18dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/canvas_close_button"
             style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_glass_pill"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -97,108 +95,111 @@
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="✕"
-            android:textColor="@color/m3_on_surface_variant"
-            android:textSize="13sp" />
+            android:textColor="#A1A1AA"
+            android:textSize="13sp"
+            app:cornerRadius="18dp" />
     </LinearLayout>
 
-    <!-- Quick Localhost Port Chips -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/m3_surface"
+        android:background="#000000"
         android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
+            android:layout_height="32dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="10dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/canvas_port_3000"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="26dp"
+                android:layout_height="24dp"
                 android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_glass_pill"
                 android:fontFamily="@font/inter"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="10dp"
                 android:text=":3000"
                 android:textAllCaps="false"
-                android:textColor="@color/m3_on_surface_variant"
-                android:textSize="11sp" />
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                app:backgroundTint="#121216"
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/canvas_port_5173"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="26dp"
+                android:layout_height="24dp"
                 android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_glass_pill"
                 android:fontFamily="@font/inter"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="10dp"
                 android:text=":5173"
                 android:textAllCaps="false"
-                android:textColor="@color/m3_on_surface_variant"
-                android:textSize="11sp" />
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                app:backgroundTint="#121216"
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/canvas_port_8000"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="26dp"
+                android:layout_height="24dp"
                 android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_glass_pill"
                 android:fontFamily="@font/inter"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="10dp"
                 android:text=":8000"
                 android:textAllCaps="false"
-                android:textColor="@color/m3_on_surface_variant"
-                android:textSize="11sp" />
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                app:backgroundTint="#121216"
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/canvas_port_8080"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="26dp"
-                android:background="@drawable/bg_glass_pill"
+                android:layout_height="24dp"
                 android:fontFamily="@font/inter"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="10dp"
                 android:text=":8080"
                 android:textAllCaps="false"
-                android:textColor="@color/m3_on_surface_variant"
-                android:textSize="11sp" />
+                android:textColor="#A1A1AA"
+                android:textSize="11sp"
+                app:backgroundTint="#121216"
+                app:cornerRadius="12dp" />
         </LinearLayout>
     </HorizontalScrollView>
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/glass_stroke_subtle" />
+        android:layout_height="0.5dp"
+        android:background="#12FFFFFF" />
 
-    <!-- 100% Full-Screen WebView -->
     <WebView
         android:id="@+id/canvas_webview"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="@color/m3_surface" />
+        android:background="#000000" />
 
 </LinearLayout>

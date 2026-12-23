@@ -332,7 +332,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             mTermuxTerminalViewClient.onResume();
 
         applyTopBarVisibility();
-        applyComposerVisibility();
         updateSessionPillText();
         if (mTerminalView != null && mPreferences != null) {
             mTerminalView.setKeepScreenOn(mPreferences.shouldKeepScreenOn());
@@ -648,41 +647,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             moreBtn.setOnClickListener(v -> showQuickControlsSheet());
         }
 
-        setupCommandComposer();
         applyTopBarVisibility();
-        applyComposerVisibility();
         updateSessionPillText();
-    }
-
-    private void setupCommandComposer() {
-        EditText composerInput = findViewById(R.id.omni_composer_input);
-        View composerSend = findViewById(R.id.omni_composer_send);
-        if (composerInput == null || composerSend == null) return;
-
-        Runnable sendAction = () -> {
-            TerminalSession session = getCurrentSession();
-            if (session != null && session.isRunning()) {
-                String text = composerInput.getText().toString();
-                if (text.isEmpty()) {
-                    session.write("\r");
-                } else {
-                    session.write(text + "\r");
-                    composerInput.setText("");
-                }
-            } else {
-                showToast("No active terminal session", false);
-            }
-        };
-
-        composerSend.setOnClickListener(v -> sendAction.run());
-        composerInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEND
-                || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN && !event.isShiftPressed())) {
-                sendAction.run();
-                return true;
-            }
-            return false;
-        });
     }
 
     private void applyTopBarVisibility() {
@@ -692,13 +658,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         int vis = show ? View.VISIBLE : View.GONE;
         if (topBar != null) topBar.setVisibility(vis);
         if (divider != null) divider.setVisibility(vis);
-    }
-
-    private void applyComposerVisibility() {
-        View bar = findViewById(R.id.omni_composer_bar);
-        if (bar != null) {
-            bar.setVisibility(OmniPrefs.isShowComposer(this) ? View.VISIBLE : View.GONE);
-        }
     }
 
     private void updateSessionPillText() {
@@ -791,8 +750,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             composerBtn.setOnClickListener(v -> {
                 sheet.dismiss();
                 OmniPrefs.setShowComposer(this, !enabled);
-                applyComposerVisibility();
-            });
+                    });
         }
 
         View keyboardBtn = view.findViewById(R.id.sheet_keyboard_button);
