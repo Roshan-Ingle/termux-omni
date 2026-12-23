@@ -56,14 +56,14 @@ jobs:
             --notes "Pure black glass UI with Inter typography, Clean borderless pure-black minimal UI (no extra composer bar), full-screen Canvas tabs in Recent Apps, renamed to Termux Premium, and custom premium notification (v0.122.0, versionCode 122). Installs directly over v1.2.0 without losing data."
 
       - name: Upload arm64-v8a APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: termux-premium-arm64-v8a
           path: app/build/outputs/apk/debug/*arm64-v8a.apk
           if-no-files-found: error
 
       - name: Upload universal APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: termux-premium-universal
           path: app/build/outputs/apk/debug/*universal.apk
