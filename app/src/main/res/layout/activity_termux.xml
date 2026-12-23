@@ -314,7 +314,7 @@
                     android:hint="Type command · tap anywhere to edit, cut/copy/paste"
                     android:imeOptions="actionSend|flagNoFullscreen"
                     android:importantForAutofill="no"
-                    android:inputType="textCapNone|textMultiLine"
+                    android:inputType="text|textMultiLine"
                     android:paddingHorizontal="13dp"
                     android:paddingVertical="8dp"
                     android:textColor="@color/m3_on_surface"
